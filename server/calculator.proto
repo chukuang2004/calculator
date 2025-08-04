@@ -1,0 +1,24 @@
+syntax = "proto3";
+
+package calculator.v1;
+
+option go_package = "calculator/gen/calculator/v1;calculatorv1";
+
+// 计算器服务定义
+service CalculatorService {
+  // 执行基础运算
+  rpc Calculate(CalculateRequest) returns (CalculateResponse);
+}
+
+// 计算请求
+message CalculateRequest {
+  double a = 1;        // 第一个操作数
+  double b = 2;        // 第二个操作数
+  string operation = 3; // 操作符: +, -, *, /
+}
+
+// 计算响应
+message CalculateResponse {
+  double result = 1;   // 计算结果
+  string error = 2;    // 错误信息（如果有）
+} 
